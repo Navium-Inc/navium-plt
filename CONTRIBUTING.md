@@ -2,10 +2,6 @@
 
 Thanks for your interest in contributing to Navium. This document outlines the basic workflow for contributing to the project.
 
-## Code of Conduct
-
-Please be respectful and professional in all interactions. Be kind to other contributors and maintain a clear, constructive tone in discussions and pull requests.
-
 ## Getting Started
 
 1. Fork the repository.
