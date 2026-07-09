@@ -36,6 +36,7 @@ export const userTypeDefs = `
         lastname: String!
         phone_number: String!
         DOB: String!
+        banner: String!
         image_url: String!
         followersCount: Int!
         followingCount: Int!

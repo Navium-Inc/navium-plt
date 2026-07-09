@@ -51,6 +51,7 @@ model User {
   email        String   @unique
   hash_pass    String
   DOB          DateTime
+  banner       String @default("")
   image_url    String   @default("")
   posts        Post[]
 

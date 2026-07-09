@@ -22,10 +22,10 @@ async function main() {
   const password = "$2b$10$3X6/P014x8Cni6LH8HjUC.CZlMYrMdFHTvP15CRdtBrgjkdv/70Ey";
 
   const users = await Promise.all([
-    prisma.user.create({data:{username:"nishidh",firstname:"Nishidh",lastname:"Singh",phone_number:"9999999990",email:"nishidh@example.com",hash_pass:password,DOB:new Date("2002-01-01"),image_url:"https://i.pravatar.cc/150?img=1"}}),
-    prisma.user.create({data:{username:"john",firstname:"John",lastname:"Doe",phone_number:"9999999991",email:"john@example.com",hash_pass:password,DOB:new Date("2000-02-01"),image_url:"https://i.pravatar.cc/150?img=2"}}),
-    prisma.user.create({data:{username:"alice",firstname:"Alice",lastname:"Johnson",phone_number:"9999999992",email:"alice@example.com",hash_pass:password,DOB:new Date("2001-03-01"),image_url:"https://i.pravatar.cc/150?img=3"}}),
-    prisma.user.create({data:{username:"emma",firstname:"Emma",lastname:"Watson",phone_number:"9999999993",email:"emma@example.com",hash_pass:password,DOB:new Date("2001-04-01"),image_url:"https://i.pravatar.cc/150?img=4"}}),
+    prisma.user.create({data:{username:"nishidh",firstname:"Nishidh",lastname:"Singh",phone_number:"9999999990",email:"nishidh@example.com",hash_pass:password,DOB:new Date("2002-01-01"),image_url:"https://i.pravatar.cc/150?img=1", banner: "https://imgstore00.s3.us-east-2.amazonaws.com/banner.jpeg"}}),
+    prisma.user.create({data:{username:"john",firstname:"John",lastname:"Doe",phone_number:"9999999991",email:"john@example.com",hash_pass:password,DOB:new Date("2000-02-01"),image_url:"https://i.pravatar.cc/150?img=2", banner: "https://imgstore00.s3.us-east-2.amazonaws.com/banner.jpeg"}}),
+    prisma.user.create({data:{username:"alice",firstname:"Alice",lastname:"Johnson",phone_number:"9999999992",email:"alice@example.com",hash_pass:password,DOB:new Date("2001-03-01"),image_url:"https://i.pravatar.cc/150?img=3", banner: "https://imgstore00.s3.us-east-2.amazonaws.com/banner.jpeg"}}),
+    prisma.user.create({data:{username:"emma",firstname:"Emma",lastname:"Watson",phone_number:"9999999993",email:"emma@example.com",hash_pass:password,DOB:new Date("2001-04-01"),image_url:"https://i.pravatar.cc/150?img=4", banner: "https://imgstore00.s3.us-east-2.amazonaws.com/banner.jpeg"}}),
   ]);
 
   const [nishidh,john,alice,emma]=users;

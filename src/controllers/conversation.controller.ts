@@ -68,7 +68,7 @@ export class ConversationController {
                 },
             })
 
-            // if (!convesrationMessages || convesrationMessages.participants.length !== 2) return null;
+            if (!convesrationMessages || convesrationMessages.participants.length !== 2) return null;
 
             return convesrationMessages
         })()

@@ -210,7 +210,7 @@ export class AuthController {
                 sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax",
             })
 
-            const redirectURL = process.env.FRONTEND_URL ? process.env.FRONTEND_URL + "/accounts/profile?auth_success=true&plt="+ oauth_user_plt_token : "http://localhost:3000//accounts/profile?auth_success=true&plt="+ oauth_user_plt_token;
+            const redirectURL = process.env.FRONTEND_URL ? process.env.FRONTEND_URL + "/account/profile?auth_success=true&plt="+ oauth_user_plt_token : "http://localhost:3000/account/profile?auth_success=true&plt="+ oauth_user_plt_token;
 
             responseBody(request, response, 302, { message: "user logged in successfully", authorized: true, token: oauth_user_plt_token }, "user logged in successfully", LoggerLevel.INFO, { "Set-Cookie": setCookieOption, "content-type": "application/json", location: redirectURL });
             return;
