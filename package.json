@@ -5,7 +5,8 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "npm run build && node dist/index.js",
+    "prisma": "npx prisma migrate dev && npx prisma generate",
+    "dev": "npm run prisma && npm run build && node dist/index.js",
     "build": "npx tsc -b"
   },
   "keywords": [],
@@ -21,6 +22,7 @@
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cookie": "^1.1.1",
+    "dotenv": "^17.2.3",
     "google-auth-library": "^10.5.0",
     "graphql": "^16.12.0",
     "graphql-tag": "^2.12.6",
@@ -33,7 +35,6 @@
     "@types/cookie": "^0.6.0",
     "@types/node": "^25.9.4",
     "@types/ws": "^8.18.1",
-    "dotenv": "^17.2.3",
     "prisma": "^7.2.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"

@@ -230,17 +230,20 @@ export class AuthController {
         logger.I(`${"[navium_plt_checkIn]"} ` + NAVIUM_PHRASES[MessageKey.NAVIUM_PLT_CHK_ETR]);
         const { error } = await safeWrapper(async () => {
             / * extracting out username and password for user login */
-            const { username, password } = request.body;
+            const { email, username, password } = request.body;
 
-            if (!username || !password) {
+            if (!(username || email) || !password) {
                 logger.I(NAVIUM_PHRASES[MessageKey.NAVIUM_REG_CREDS]);
                 responseBody(request, response, 400, { message: "username and password not found" }, "credentials not found", LoggerLevel.DEBUG);
                 return { message: NAVIUM_PHRASES[MessageKey.NAVIUM_REG_CREDS ]}
             }   
 
-            const isAccountExists = await prisma.user.findUnique({
+            const isAccountExists = await prisma.user.findFirst({
                 where: {
-                    username: username
+                    OR: [
+                        {username: username},
+                        {email: email}
+                    ]
                 }, 
                 select: {
                     id: true,
