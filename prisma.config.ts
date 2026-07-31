@@ -10,6 +10,6 @@ export default defineConfig({
     seed: "tsx ./src/prisma/seed.ts"
   },
   datasource: {
-    url: process.env["DATABASE_URL"] ?? "skdsj",
+    url: process.env["DATABASE_URL"] ?? "postgresql://postgres:nishidh@localhost:5432/navium",
   },
 });

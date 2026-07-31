@@ -6,6 +6,8 @@ import { defaultFieldResolver, graphql } from "graphql";
 import { userResolvers } from "../graphql/resolvers/user.resolver.js";
 import { schema } from "../graphql/schema.js";
 import { conversationResolvers } from "../graphql/resolvers/conversation.resolver.js";
+import { PostResolvers } from "../graphql/resolvers/post.resolver.js";
+import { authResolvers } from "../graphql/resolvers/auth.resolver.js";
 
 
 export class GraphQLController {
@@ -38,12 +40,22 @@ export class GraphQLController {
                         if (typeof resolver === "function") {
                             return resolver(source, args, context, info);
                         }
+
+                        const postResolver = (PostResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof postResolver === "function") {
+                            return postResolver(source, args, context, info);
+                        }
                     }
 
                     if (info.parentType?.name === "Mutation") {
                         const resolver = (userResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
                         if (typeof resolver === "function") {
                             return resolver(source, args, context, info);
+                        }
+
+                        const authResolver = (authResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof authResolver === "function") {
+                            return authResolver(source, args, context, info);
                         }
                     }
 
@@ -54,8 +66,8 @@ export class GraphQLController {
                         }
                     }
 
-                    if (info.parentType?.name === "Conversation") {
-                        const resolver = (conversationResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
+                    if (info.parentType?.name === "Post") {
+                        const resolver = (PostResolvers.Post as Record<string, any> | undefined)?.[info.fieldName];
                         if (typeof resolver === "function") {
                             return resolver(source, args, context, info);
                         }

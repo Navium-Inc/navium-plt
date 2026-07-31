@@ -8,6 +8,7 @@ export const Schema = buildSchema(`
         id: ID!
         username: String!
         email: String!
+        description: String!
         firstname: String!
         lastname: String!
         phone_number: String!

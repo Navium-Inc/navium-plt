@@ -45,6 +45,7 @@ enum MessageType {
 model User {
   id           String   @id @default(uuid())
   username     String   @unique
+  bio          String @default("")
   firstname    String
   lastname     String   @default("")
   phone_number String

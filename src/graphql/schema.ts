@@ -1,12 +1,14 @@
 import { buildSchema } from "graphql";
 import { authTypeDefs } from "./modules/auth/auth.schema.js";
 import { userTypeDefs } from "./modules/user/user.schema.js";
-import {gql} from "graphql-tag";
+import { gql } from "graphql-tag";
 import { mergeTypeDefs } from "@graphql-tools/merge";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import { ConversationTypeDef } from "./modules/conversation/conversation.schema.js";
+import { PostTypeDefs } from "./modules/post/post.schema.js";
+import { InteractionTypeDefs } from "./modules/post/interaction.schema.js";
 
-const typeDefs = [userTypeDefs, authTypeDefs, ConversationTypeDef].join("\n");
+const typeDefs = [userTypeDefs, authTypeDefs, ConversationTypeDef, InteractionTypeDefs, PostTypeDefs,].join("\n");
 // const rootTypeDefs = gql`
 //     type Query
 //     type Mutation
@@ -23,4 +25,6 @@ export const schema = buildSchema(`
     type Mutation
 
     ${typeDefs}
-    `)
+`)
+
+

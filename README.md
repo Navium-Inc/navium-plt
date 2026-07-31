@@ -35,16 +35,16 @@ git clone https://github.com/yourusername/navium.git
 # or
 git clone git@github.com:yourusername/navium.git
 cp .env.example .env
-bun install
-bunx prisma migrate dev
-bunx prisma generate
-bun dev
+npm install
+npx prisma migrate dev
+npx prisma generate
+npm run dev
 ```
 
 For production builds:
 
 ```bash
-bun build
+npm run build
 ```
 
 ## Environment Variables
