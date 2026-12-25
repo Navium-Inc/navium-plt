@@ -3,7 +3,7 @@
 Send mutation requests to:
 
 ```text
-POST http://localhost:3001/api/v1/graphql
+POST https://api.aurenith.space/api/v1/graphql
 Content-Type: application/json
 Cookie: plt_tk=<authenticated-token>
 ```
@@ -11,7 +11,7 @@ Cookie: plt_tk=<authenticated-token>
 ## Create a text post
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation CreatePost($description: String!, $type: PostType!) { createPost(description: $description, type: $type) { id description type user { id username } } }",
@@ -27,7 +27,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 `type` can be `IMAGE`, `VIDEO`, or `MIXED` when supplying media.
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation CreatePost($description: String!, $type: PostType!, $media: [CreatePostMediaInput!]) { createPost(description: $description, type: $type, media: $media) { id description type media { id url type } } }",
@@ -46,7 +46,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 Returns bookmarks for the authenticated user.
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "query { getMyBookmarks { id post { id description type media { id url type } user { id username } } } }"
@@ -58,7 +58,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 Returns reposts created by the authenticated user.
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "query { getMyReposts { id createdAt post { id description type media { id url type } user { id username } } } }"
@@ -68,7 +68,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Bookmark a post
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation BookmarkPost($postId: ID!) { bookmarkPost(postId: $postId) }",
@@ -79,7 +79,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Remove a bookmark
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation UnbookmarkPost($postId: ID!) { unbookmarkPost(postId: $postId) }",
@@ -90,7 +90,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Repost a post
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation RepostPost($postId: ID!) { repostPost(postId: $postId) }",
@@ -101,7 +101,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Remove a repost
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation UnrepostPost($postId: ID!) { unrepostPost(postId: $postId) }",
@@ -112,7 +112,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Add a comment
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation AddComment($postId: ID!, $content: String!) { addComment(postId: $postId, content: $content) { id content createdAt user { id username } } }",
@@ -123,7 +123,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Delete a comment
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation DeleteComment($commentId: ID!) { deleteComment(commentId: $commentId) }",
@@ -134,7 +134,7 @@ curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
 ## Follow a user
 
 ```bash
-curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+curl -b cookies.txt -X POST https://api.aurenith.space/api/v1/graphql \
   -H "Content-Type: application/json" \
   -d '{
     "query": "mutation FollowUser($userId: ID!) { followUser(userId: $userId) }",

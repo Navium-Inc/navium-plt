@@ -36,11 +36,11 @@ export const userResolvers = {
 
   Mutation: {
     followUser: async (_: any, { userId }: any, context: any) => {
-      if (!context.user) throw new Error("Unauthorized");
+      if (!context?.id) throw new Error("Unauthorized");
 
       await prisma.follow.create({
         data: {
-          followerId: context.user.id,
+          followerId: context.id,
           followingId: userId
         }
       });
