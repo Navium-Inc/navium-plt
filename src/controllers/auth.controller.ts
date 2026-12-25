@@ -254,6 +254,8 @@ export class AuthController {
                 }
             }); 
 
+            logger.I(JSON.stringify(isAccountExists))
+
             if (!isAccountExists) {
                 logger.D(`[${this.navium_plt_checkIn.name}]: username not found `);
                 responseBody(request, response, 400, { message: "username not found, try different username or password", authorized: false }, "username not found", LoggerLevel.DEBUG);

@@ -1,6 +1,24 @@
 import { prisma } from "../../lib/prisma/prisma.js";
 
+/*
+  Current-user query shape:
+  query {
+    getUser {
+      id
+      username
+      email
+      firstname
+      lastname
+      followersCount
+      followingCount
+    }
+  }
 
+  Follow mutation shape:
+  mutation Follow($userId: ID!) {
+    followUser(userId: $userId)
+  }
+*/
 export const userResolvers = {
   Query: {
     getUser: async (_: any, _args: any, context: any) => {

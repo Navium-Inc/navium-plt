@@ -52,4 +52,17 @@ export const InteractionTypeDefs = /* GraphQL */ `
     bookmarkCount: Int!
     viewCount: Int!
   }
+
+  extend type Mutation {
+    bookmarkPost(postId: ID!): Boolean!
+    unbookmarkPost(postId: ID!): Boolean!
+    repostPost(postId: ID!): Boolean!
+    unrepostPost(postId: ID!): Boolean!
+    addComment(postId: ID!, content: String!): Comment!
+    deleteComment(commentId: ID!): Boolean!
+  }
+
+  extend type Query {
+    getPostComments(postId: ID!): [Comment!]!
+  }
 `;

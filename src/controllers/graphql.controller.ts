@@ -8,6 +8,9 @@ import { schema } from "../graphql/schema.js";
 import { conversationResolvers } from "../graphql/resolvers/conversation.resolver.js";
 import { PostResolvers } from "../graphql/resolvers/post.resolver.js";
 import { authResolvers } from "../graphql/resolvers/auth.resolver.js";
+import { bookmarkResolvers } from "../graphql/resolvers/bookmark.resolver.js";
+import { repostResolvers } from "../graphql/resolvers/reposts.resolver.js";
+import { commentResolvers } from "../graphql/resolvers/comment.resolver.js";
 
 
 export class GraphQLController {
@@ -45,6 +48,11 @@ export class GraphQLController {
                         if (typeof postResolver === "function") {
                             return postResolver(source, args, context, info);
                         }
+
+                        const commentResolver = (commentResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof commentResolver === "function") {
+                            return commentResolver(source, args, context, info);
+                        }
                     }
 
                     if (info.parentType?.name === "Mutation") {
@@ -57,6 +65,21 @@ export class GraphQLController {
                         if (typeof authResolver === "function") {
                             return authResolver(source, args, context, info);
                         }
+
+                        const bookmarkResolver = (bookmarkResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof bookmarkResolver === "function") {
+                            return bookmarkResolver(source, args, context, info);
+                        }
+
+                        const repostResolver = (repostResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof repostResolver === "function") {
+                            return repostResolver(source, args, context, info);
+                        }
+
+                        const commentResolver = (commentResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof commentResolver === "function") {
+                            return commentResolver(source, args, context, info);
+                        }
                     }
 
                     if (info.parentType?.name === "User") {
@@ -68,6 +91,27 @@ export class GraphQLController {
 
                     if (info.parentType?.name === "Post") {
                         const resolver = (PostResolvers.Post as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof resolver === "function") {
+                            return resolver(source, args, context, info);
+                        }
+                    }
+
+                    if (info.parentType?.name === "Bookmark") {
+                        const resolver = (bookmarkResolvers.Bookmark as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof resolver === "function") {
+                            return resolver(source, args, context, info);
+                        }
+                    }
+
+                    if (info.parentType?.name === "Repost") {
+                        const resolver = (repostResolvers.Repost as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof resolver === "function") {
+                            return resolver(source, args, context, info);
+                        }
+                    }
+
+                    if (info.parentType?.name === "Comment") {
+                        const resolver = (commentResolvers.Comment as Record<string, any> | undefined)?.[info.fieldName];
                         if (typeof resolver === "function") {
                             return resolver(source, args, context, info);
                         }

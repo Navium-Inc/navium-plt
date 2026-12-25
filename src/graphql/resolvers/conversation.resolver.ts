@@ -3,7 +3,22 @@ import { prisma } from "../../lib/prisma/prisma.js";
 import { logger } from "../../utils/logger/index.js";
 import { LoggerLevel } from "../../lib/response_tr/response.js";
 
-
+/*
+  Conversation query shape:
+  query GetConversation($conversationId: String!, $conversationType: ConversationType) {
+    getConversationbyId(
+      conversationId: $conversationId
+      conversationType: $conversationType
+    ) {
+      id
+      type
+      imageUrl
+      name
+      createdAt
+      updatedAt
+    }
+  }
+*/
 export const conversationResolvers = {
     Query: {
         getConversationbyId: async (_: any, args: any, context: any) => {

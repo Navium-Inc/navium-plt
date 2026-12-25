@@ -30,7 +30,6 @@ export class UserAccController {
             }
 
             throw new Error("User not found");
-
         })();
 
         if (error) {
