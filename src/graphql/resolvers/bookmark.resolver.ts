@@ -5,6 +5,27 @@ import { prisma } from "../../lib/prisma/prisma.js";
   POST /api/v1/graphql
   Cookie: plt_tk=<authenticated-token>
 
+  Get the authenticated user's bookmarks:
+  query {
+    getMyBookmarks {
+      id
+      post {
+        id
+        description
+        type
+        media {
+          id
+          url
+          type
+        }
+        user {
+          id
+          username
+        }
+      }
+    }
+  }
+
   Bookmark a post:
   mutation BookmarkPost($postId: ID!) {
     bookmarkPost(postId: $postId)
@@ -35,6 +56,29 @@ import { prisma } from "../../lib/prisma/prisma.js";
   }
 */
 export const bookmarkResolvers = {
+    Query: {
+        getMyBookmarks: async (_: any, _args: any, context: any) => {
+            if (!context?.id) {
+                throw new Error("Unauthorized");
+            }
+
+            return prisma.bookmark.findMany({
+                where: {
+                    userId: context.id,
+                    postId: { not: null }
+                },
+                include: {
+                    post: {
+                        include: {
+                            media: true,
+                            user: true
+                        }
+                    }
+                }
+            });
+        }
+    },
+
     Mutation: {
         bookmarkPost: async (_: any, { postId }: any, context: any) => {
             if (!context?.id) {

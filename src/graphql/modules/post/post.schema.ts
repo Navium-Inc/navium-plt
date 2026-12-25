@@ -12,6 +12,11 @@ export const PostTypeDefs = `
         VIDEO
     }
 
+    input CreatePostMediaInput {
+        url: String!
+        type: MediaType!
+    }
+
     type Media {
         id: ID!
         url: String!
@@ -41,5 +46,13 @@ export const PostTypeDefs = `
 
     extend type Query {
         getUserPost: [Post!]!
+    }
+
+    extend type Mutation {
+        createPost(
+            description: String!
+            type: PostType!
+            media: [CreatePostMediaInput!]
+        ): Post!
     }
 `

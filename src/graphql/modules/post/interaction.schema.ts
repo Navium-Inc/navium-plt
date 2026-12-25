@@ -64,5 +64,7 @@ export const InteractionTypeDefs = /* GraphQL */ `
 
   extend type Query {
     getPostComments(postId: ID!): [Comment!]!
+    getMyBookmarks: [Bookmark!]!
+    getMyReposts: [Repost!]!
   }
 `;

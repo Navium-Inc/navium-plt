@@ -49,6 +49,16 @@ export class GraphQLController {
                             return postResolver(source, args, context, info);
                         }
 
+                        const bookmarkResolver = (bookmarkResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof bookmarkResolver === "function") {
+                            return bookmarkResolver(source, args, context, info);
+                        }
+
+                        const repostResolver = (repostResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof repostResolver === "function") {
+                            return repostResolver(source, args, context, info);
+                        }
+
                         const commentResolver = (commentResolvers.Query as Record<string, any> | undefined)?.[info.fieldName];
                         if (typeof commentResolver === "function") {
                             return commentResolver(source, args, context, info);
@@ -64,6 +74,11 @@ export class GraphQLController {
                         const authResolver = (authResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
                         if (typeof authResolver === "function") {
                             return authResolver(source, args, context, info);
+                        }
+
+                        const postResolver = (PostResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];
+                        if (typeof postResolver === "function") {
+                            return postResolver(source, args, context, info);
                         }
 
                         const bookmarkResolver = (bookmarkResolvers.Mutation as Record<string, any> | undefined)?.[info.fieldName];

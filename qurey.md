@@ -1,4 +1,4 @@
-# GraphQL Mutation API
+# GraphQL API
 
 Send mutation requests to:
 
@@ -6,6 +6,63 @@ Send mutation requests to:
 POST http://localhost:3001/api/v1/graphql
 Content-Type: application/json
 Cookie: plt_tk=<authenticated-token>
+```
+
+## Create a text post
+
+```bash
+curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "mutation CreatePost($description: String!, $type: PostType!) { createPost(description: $description, type: $type) { id description type user { id username } } }",
+    "variables": {
+      "description": "Hello from Navium",
+      "type": "TEXT"
+    }
+  }'
+```
+
+## Create a post with media
+
+`type` can be `IMAGE`, `VIDEO`, or `MIXED` when supplying media.
+
+```bash
+curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "mutation CreatePost($description: String!, $type: PostType!, $media: [CreatePostMediaInput!]) { createPost(description: $description, type: $type, media: $media) { id description type media { id url type } } }",
+    "variables": {
+      "description": "A post with an image",
+      "type": "IMAGE",
+      "media": [
+        { "url": "https://example.com/image.jpg", "type": "IMAGE" }
+      ]
+    }
+  }'
+```
+
+## Get your bookmarks
+
+Returns bookmarks for the authenticated user.
+
+```bash
+curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "query { getMyBookmarks { id post { id description type media { id url type } user { id username } } } }"
+  }'
+```
+
+## Get your reposts
+
+Returns reposts created by the authenticated user.
+
+```bash
+curl -b cookies.txt -X POST http://localhost:3001/api/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "query { getMyReposts { id createdAt post { id description type media { id url type } user { id username } } } }"
+  }'
 ```
 
 ## Bookmark a post

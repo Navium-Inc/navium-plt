@@ -5,6 +5,28 @@ import { prisma } from "../../lib/prisma/prisma.js";
   POST /api/v1/graphql
   Cookie: plt_tk=<authenticated-token>
 
+  Get the authenticated user's reposts:
+  query {
+    getMyReposts {
+      id
+      createdAt
+      post {
+        id
+        description
+        type
+        media {
+          id
+          url
+          type
+        }
+        user {
+          id
+          username
+        }
+      }
+    }
+  }
+
   Repost a post:
   mutation RepostPost($postId: ID!) {
     repostPost(postId: $postId)
@@ -35,6 +57,29 @@ import { prisma } from "../../lib/prisma/prisma.js";
   }
 */
 export const repostResolvers = {
+    Query: {
+        getMyReposts: async (_: any, _args: any, context: any) => {
+            if (!context?.id) {
+                throw new Error("Unauthorized");
+            }
+
+            return prisma.repost.findMany({
+                where: { userId: context.id },
+                include: {
+                    post: {
+                        include: {
+                            media: true,
+                            user: true
+                        }
+                    }
+                },
+                orderBy: {
+                    createdAt: "desc"
+                }
+            });
+        }
+    },
+
     Mutation: {
         repostPost: async (_: any, { postId }: any, context: any) => {
             if (!context?.id) {
@@ -112,8 +157,12 @@ export const repostResolvers = {
         user: (parent: any) => prisma.user.findUnique({
             where: { id: parent.userId }
         }),
-        post: (parent: any) => prisma.post.findUnique({
-            where: { id: parent.postId }
+        post: (parent: any) => parent.post ?? prisma.post.findUnique({
+            where: { id: parent.postId },
+            include: {
+                media: true,
+                user: true
+            }
         })
     }
 };
